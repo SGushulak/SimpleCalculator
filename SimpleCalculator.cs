@@ -1,8 +1,8 @@
 namespace SimpleCalculator
 {
-    public partial class Form1 : Form
+    public partial class SimpleCalculator : Form
     {
-        public Form1()
+        public SimpleCalculator()
         {
             InitializeComponent();
         }
@@ -10,11 +10,14 @@ namespace SimpleCalculator
         //variables
         private int num1 = 0;
         private int num2 = 0;
-        private int calcVal = 0;
+        private double calcVal = 0;
         private string display;
         private bool firstNum = true;
         private bool plus = false;
         private bool minus = false;
+        private bool multiply = false;
+        private bool divide = false;
+        private bool equals = false;
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -183,17 +186,26 @@ namespace SimpleCalculator
             display = "0";
             plus = false;
             minus = false;
+            multiply = false;
+            divide = false;
             firstNum = true;
+            equals = false;
             calcBox.Text = display;
         }
 
         private void equalsBtn_Click(object sender, EventArgs e)
         {
-            if (plus)
+            if (equals)
+            {
+                display = "Error can't calculate twice";
+                calcBox.Text = display;
+            }
+            else if (plus)
             {
                 calcVal = num1 + num2;
-                display = num1 +" + " + num2 +" = " + calcVal;
+                display = num1 + " + " + num2 + " = " + calcVal;
                 calcBox.Text = display;
+                equals = true;
 
             }
             else if (minus)
@@ -201,6 +213,28 @@ namespace SimpleCalculator
                 calcVal = num1 - num2;
                 display = num1 + " - " + num2 + " = " + calcVal;
                 calcBox.Text = display;
+                equals = true;
+            }
+            else if (multiply)
+            {
+                calcVal = num1 * num2;
+                display = num1 + " x " + num2 + " = " + calcVal;
+                calcBox.Text = display;
+                equals = true;
+            }
+            else if (divide)
+            {
+                try
+                {
+                    calcVal = num1 / num2;
+                    display = num1 + " ÷ " + num2 + " = " + calcVal;
+                }
+                catch
+                {
+                    display = "Cant divide by zero";
+                }
+                calcBox.Text = display;
+                equals = true;
             }
         }
 
@@ -216,6 +250,22 @@ namespace SimpleCalculator
         {
             firstNum = false;
             minus = true;
+            display = "0";
+            calcBox.Text = display;
+        }
+
+        private void multiBtn_Click(object sender, EventArgs e)
+        {
+            firstNum = false;
+            multiply = true;
+            display = "0";
+            calcBox.Text = display;
+        }
+
+        private void divideBtn_Click(object sender, EventArgs e)
+        {
+            firstNum = false;
+            divide = true;
             display = "0";
             calcBox.Text = display;
         }

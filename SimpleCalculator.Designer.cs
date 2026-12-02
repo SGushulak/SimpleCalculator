@@ -1,6 +1,6 @@
 ﻿namespace SimpleCalculator
 {
-    partial class Form1
+    partial class SimpleCalculator
     {
         /// <summary>
         ///  Required designer variable.
@@ -43,6 +43,8 @@
             equalsBtn = new Button();
             addBtn = new Button();
             subtractBtn = new Button();
+            multiBtn = new Button();
+            divideBtn = new Button();
             SuspendLayout();
             // 
             // calcBox
@@ -179,7 +181,7 @@
             // 
             addBtn.Location = new Point(257, 82);
             addBtn.Name = "addBtn";
-            addBtn.Size = new Size(57, 108);
+            addBtn.Size = new Size(57, 51);
             addBtn.TabIndex = 13;
             addBtn.Text = "+";
             addBtn.UseVisualStyleBackColor = true;
@@ -187,19 +189,41 @@
             // 
             // subtractBtn
             // 
-            subtractBtn.Location = new Point(257, 196);
+            subtractBtn.Location = new Point(257, 139);
             subtractBtn.Name = "subtractBtn";
-            subtractBtn.Size = new Size(57, 108);
+            subtractBtn.Size = new Size(57, 51);
             subtractBtn.TabIndex = 14;
             subtractBtn.Text = "-";
             subtractBtn.UseVisualStyleBackColor = true;
             subtractBtn.Click += subtractBtn_Click;
             // 
-            // Form1
+            // multiBtn
+            // 
+            multiBtn.Location = new Point(257, 196);
+            multiBtn.Name = "multiBtn";
+            multiBtn.Size = new Size(57, 51);
+            multiBtn.TabIndex = 15;
+            multiBtn.Text = "x";
+            multiBtn.UseVisualStyleBackColor = true;
+            multiBtn.Click += multiBtn_Click;
+            // 
+            // divideBtn
+            // 
+            divideBtn.Location = new Point(257, 253);
+            divideBtn.Name = "divideBtn";
+            divideBtn.Size = new Size(57, 51);
+            divideBtn.TabIndex = 16;
+            divideBtn.Text = "÷";
+            divideBtn.UseVisualStyleBackColor = true;
+            divideBtn.Click += divideBtn_Click;
+            // 
+            // SimpleCalculator
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(373, 389);
+            Controls.Add(divideBtn);
+            Controls.Add(multiBtn);
             Controls.Add(subtractBtn);
             Controls.Add(addBtn);
             Controls.Add(equalsBtn);
@@ -215,8 +239,8 @@
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(calcBox);
-            Name = "Form1";
-            Text = "Form1";
+            Name = "SimpleCalculator";
+            Text = "Sky's Simple Calculator";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -238,5 +262,7 @@
         private Button equalsBtn;
         private Button addBtn;
         private Button subtractBtn;
+        private Button multiBtn;
+        private Button divideBtn;
     }
 }
